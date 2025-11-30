@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://box0g34hhk8mm"]
+
+[ext_resource type="Shader" uid="uid://bc8o78apk0q42" path="res://scenes/assets/material/burn_dissolve_material.gdshader" id="1_3h86m"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5fnvp"]
+frequency = 0.25
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j4q2f"]
+width = 16
+height = 16
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_5fnvp")
+
+[resource]
+shader = ExtResource("1_3h86m")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_j4q2f")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.2999999932944
+shader_parameter/burn_color = Color(0.93333334, 0.4, 0, 1)

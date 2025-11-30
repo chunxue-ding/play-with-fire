@@ -1,0 +1,114 @@
+[gd_scene load_steps=9 format=3 uid="uid://dc1uwb2ekcw7a"]
+
+[ext_resource type="Script" uid="uid://cukn88rsln14q" path="res://scenes/game/game.gd" id="1_bk3v5"]
+[ext_resource type="PackedScene" uid="uid://cdvxvic0jfrnj" path="res://scenes/player/player.tscn" id="2_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://chuoj2jnpyans" path="res://scenes/enemy/enemy.tscn" id="3_0sr1o"]
+[ext_resource type="AudioStream" uid="uid://gip1oebeiy2f" path="res://scenes/assets/audio/Game.ogg" id="3_2a8rs"]
+[ext_resource type="Script" uid="uid://b1fsl553fsxl3" path="res://scenes/game/camera_controller.gd" id="3_87uf6"]
+[ext_resource type="Texture2D" uid="uid://ykyynmwwfqlo" path="res://scenes/assets/sprites/Background.png" id="3_bdhmt"]
+[ext_resource type="Script" uid="uid://dfrarii5b3nwf" path="res://scenes/game/enemy_generator.gd" id="4_kelw5"]
+[ext_resource type="PackedScene" uid="uid://cluvrdawffedu" path="res://scenes/UI/game_ui.tscn" id="6_5i0tg"]
+
+[node name="Game" type="Node2D" groups=["Player"]]
+y_sort_enabled = true
+script = ExtResource("1_bk3v5")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(555, 306)
+stream = ExtResource("3_2a8rs")
+volume_db = -5.0
+autoplay = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("3_87uf6")
+
+[node name="background" type="Sprite2D" parent="."]
+z_index = -99
+position = Vector2(577, 325)
+scale = Vector2(4.2685184, 3.597222)
+texture = ExtResource("3_bdhmt")
+
+[node name="Player" parent="." instance=ExtResource("2_0sr1o")]
+position = Vector2(553, 303)
+
+[node name="EnemyGenerator" type="Node2D" parent="."]
+script = ExtResource("4_kelw5")
+enemy_scene = ExtResource("3_0sr1o")
+
+[node name="Marker2D" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(190, -88)
+
+[node name="Marker2D2" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(312, -83)
+
+[node name="Marker2D3" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(418, -88)
+
+[node name="Marker2D5" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(418, -88)
+
+[node name="Marker2D6" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(510, -88)
+
+[node name="Marker2D7" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(607, -85)
+
+[node name="Marker2D8" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(708, -89)
+
+[node name="Marker2D9" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(814, -92)
+
+[node name="Marker2D10" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(902, -81)
+
+[node name="Marker2D11" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(1228, 119)
+
+[node name="Marker2D17" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(1228, 227)
+
+[node name="Marker2D18" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(1247, 369)
+
+[node name="Marker2D19" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(1240, 516)
+
+[node name="Marker2D21" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(311, 725)
+
+[node name="Marker2D22" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(503, 730)
+
+[node name="Marker2D23" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(653, 728)
+
+[node name="Marker2D24" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(780, 712)
+
+[node name="Marker2D25" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(928, 706)
+
+[node name="Marker2D20" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(1228, 119)
+
+[node name="Marker2D4" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(-85, 72)
+
+[node name="Marker2D12" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(85, 716)
+
+[node name="Marker2D13" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(-92, 541)
+
+[node name="Marker2D14" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(-83, 402)
+
+[node name="Marker2D15" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(-79, 287)
+
+[node name="Marker2D16" type="Marker2D" parent="EnemyGenerator"]
+position = Vector2(-84, 160)
+
+[node name="GameUI" parent="." instance=ExtResource("6_5i0tg")]

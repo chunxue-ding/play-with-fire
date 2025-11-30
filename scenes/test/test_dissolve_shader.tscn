@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf3cabxsodluh"]
+
+[ext_resource type="Material" uid="uid://box0g34hhk8mm" path="res://scenes/assets/material/burn_dissolve_material.tres" id="1_4ol1c"]
+[ext_resource type="Texture2D" uid="uid://d32px544ddj22" path="res://scenes/enemy/Enemy.png" id="2_585gw"]
+
+[node name="TestDissolveShader" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = ExtResource("1_4ol1c")
+texture = ExtResource("2_585gw")

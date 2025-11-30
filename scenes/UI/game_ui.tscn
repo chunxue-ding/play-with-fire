@@ -1,0 +1,101 @@
+[gd_scene load_steps=7 format=3 uid="uid://cluvrdawffedu"]
+
+[ext_resource type="FontFile" uid="uid://bhfevof88tt07" path="res://scenes/assets/font/BitPap.ttf" id="1_4u50f"]
+[ext_resource type="Script" uid="uid://dskgpnn6uixp5" path="res://scenes/UI/game_ui.gd" id="1_168mx"]
+[ext_resource type="Script" uid="uid://dr1boc4hs5ixc" path="res://scenes/UI/game_over.gd" id="3_c1sxn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_168mx"]
+font = ExtResource("1_4u50f")
+font_size = 32
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c1sxn"]
+font = ExtResource("1_4u50f")
+font_size = 64
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yr8ot"]
+font = ExtResource("1_4u50f")
+font_size = 32
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1_168mx")
+
+[node name="ScorePanel" type="Panel" parent="."]
+offset_left = 26.0
+offset_top = 25.0
+offset_right = 266.0
+offset_bottom = 77.0
+
+[node name="ScoreLabel" type="Label" parent="ScorePanel"]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 123.0
+offset_bottom = 55.0
+text = "Score:0"
+label_settings = SubResource("LabelSettings_168mx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="ScorePanel"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 3.0
+offset_right = 249.0
+offset_bottom = 55.0
+text = "Best:0"
+label_settings = SubResource("LabelSettings_168mx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOver" type="Panel" parent="."]
+visible = false
+offset_left = 214.0
+offset_top = 142.0
+offset_right = 934.0
+offset_bottom = 510.0
+script = ExtResource("3_c1sxn")
+
+[node name="Title" type="Label" parent="GameOver"]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 29.0
+offset_right = 479.0
+offset_bottom = 93.0
+text = "Game Over"
+label_settings = SubResource("LabelSettings_c1sxn")
+
+[node name="Current" type="Label" parent="GameOver"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 128.0
+offset_right = 475.0
+offset_bottom = 179.0
+text = "Current:10000"
+label_settings = SubResource("LabelSettings_yr8ot")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Best" type="Label" parent="GameOver"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 192.0
+offset_right = 482.0
+offset_bottom = 243.0
+text = "Best:10000"
+label_settings = SubResource("LabelSettings_yr8ot")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnRestart" type="Button" parent="GameOver"]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 273.0
+offset_right = 416.0
+offset_bottom = 317.0
+theme_override_fonts/font = ExtResource("1_4u50f")
+theme_override_font_sizes/font_size = 32
+text = "Restart"

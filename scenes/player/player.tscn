@@ -1,0 +1,64 @@
+[gd_scene load_steps=12 format=3 uid="uid://cdvxvic0jfrnj"]
+
+[ext_resource type="Script" uid="uid://cwudu3sjlyphf" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://b0eynmw656nhx" path="res://scenes/player/Player.png" id="1_kwoj6"]
+[ext_resource type="Material" uid="uid://box0g34hhk8mm" path="res://scenes/assets/material/burn_dissolve_material.tres" id="2_lvxji"]
+[ext_resource type="PackedScene" uid="uid://br8dwswwaqo0" path="res://scenes/attack/small_fire/small_fire.tscn" id="2_qek5x"]
+[ext_resource type="PackedScene" uid="uid://bjrsb47sup5wj" path="res://scenes/attack/big_fire/big_fire.tscn" id="3_5gtgg"]
+[ext_resource type="AudioStream" uid="uid://c8g4ryfetu02i" path="res://scenes/enemy/Die.wav" id="3_gmlin"]
+[ext_resource type="AudioStream" uid="uid://cdxbpg5j22mcn" path="res://scenes/power_up/PowerUp.wav" id="5_p47bc"]
+[ext_resource type="FontFile" uid="uid://ubracv7xhn3a" path="res://scenes/assets/font/fusion-pixel-12px-monospaced-zh_hans.ttf" id="6_75vfm"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gmlin"]
+polygon = PackedVector2Array(1, 4.999996, 4, 3.9999962, 5, 0.9999924, 5, -2.0000076, 4, -4.000004, 2, -5.000004, -2, -5.000004, -4, -4.000004, -5, -2.0000076, -5, 1.9999924, -4, 3.9999962, -1.199997, 4.999996)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7raqb"]
+radius = 7.3756323
+
+[sub_resource type="LabelSettings" id="LabelSettings_75vfm"]
+font = ExtResource("6_75vfm")
+font_size = 24
+shadow_size = 2
+shadow_color = Color(0.15294118, 0.15294118, 0.26666668, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+y_sort_enabled = true
+scale = Vector2(5, 5)
+script = ExtResource("1_dovo2")
+small_fire_scene = ExtResource("2_qek5x")
+big_fire_scene = ExtResource("3_5gtgg")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+scale = Vector2(0.9999998, 0.9999998)
+occluder = SubResource("OccluderPolygon2D_gmlin")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+material = ExtResource("2_lvxji")
+texture = ExtResource("1_kwoj6")
+
+[node name="Shadow" type="Sprite2D" parent="Sprite2D"]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(0, 7.2)
+scale = Vector2(1, 0.186)
+texture = ExtResource("1_kwoj6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7raqb")
+
+[node name="DieSfxPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_gmlin")
+
+[node name="PowerUpSfxPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_p47bc")
+volume_db = -5.0
+
+[node name="Message" type="Label" parent="."]
+offset_right = 129.66364
+offset_bottom = 38.675667
+text = "燃烧时长+1"
+label_settings = SubResource("LabelSettings_75vfm")
+horizontal_alignment = 1
+vertical_alignment = 1
